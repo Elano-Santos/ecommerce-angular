@@ -1,0 +1,15 @@
+<header class="border-b border-gray-200 bg-white px-6 py-4">
+    <nav class="flex items-center justify-between max-w-7xl mx-auto">
+        <a routerLink="/" class="text-lg font-bold text-gray-900">Minha Loja</a>
+
+        <div class="flex items-center gap-6">
+            <a routerLink="/" class="text-gray-600 hover:text-black">Produtos</a>
+            <a routerLink="/carrinho" class="text-gray-600 hover:text-black">
+                Carrinho ({{ getCartCounter() }})
+            </a>
+            <a routerLink="/favoritos" class="text-gray-600 hover:text-black">
+                Favoritos ({{ getFavoritesCounter() }})
+            </a>
+        </div>
+    </nav>
+</header>

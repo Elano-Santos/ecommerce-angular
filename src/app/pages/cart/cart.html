@@ -1,0 +1,37 @@
+<main class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-4">
+  @for (product of getCartProducts(); track product.id) {
+    <article
+      class="group grid grid-cols-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:grid-cols-[12rem_minmax(0,1fr)]"
+    >
+      <div class="h-40 overflow-hidden bg-gray-100 sm:h-full sm:min-h-48">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        />
+      </div>
+
+      <div class="space-y-3 p-4">
+        <h2 class="line-clamp-1 text-lg font-semibold text-gray-900">
+          {{ product.name }}
+        </h2>
+
+        <p class="line-clamp-2 min-h-10 text-sm text-gray-600">
+          {{ product.description }}
+        </p>
+
+        <p class="text-xl font-bold text-gray-900">
+          {{ product.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+        </p>
+
+        <button
+          type="button"
+          class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-medium text-white transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+          (click)="handleRemoveFromCart(product.id)"
+        >
+          Remover do carrinho
+        </button>
+      </div>
+    </article>
+  }
+</main>
