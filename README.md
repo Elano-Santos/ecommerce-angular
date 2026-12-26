@@ -1,5 +1,7 @@
 # EcommerceAngular
 
+## link do projeto no ar : https://ecommerce-angular-inky.vercel.app/
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
 
 ## Development server
